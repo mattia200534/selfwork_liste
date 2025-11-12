@@ -28,24 +28,29 @@ class _MyAppState extends State<MyApp> {
       home: Scaffold(
         appBar: AppBar(title: Text("Ecommerce"), centerTitle: true),
         body: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
           children: [
             ListTile(leading: Icon(Icons.person), title: Text("Profilo")),
             ListTile(leading: Icon(Icons.home), title: Text("Homepage")),
             ListTile(leading: Icon(Icons.star), title: Text("Preferiti")),
             GridView.builder(
-              itemCount: 2,
+              physics:
+                  const NeverScrollableScrollPhysics(), // evita scroll multiplo
+              shrinkWrap: true,
+              itemCount: 8,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2, // 2 colonne
                 crossAxisSpacing: 10,
                 mainAxisSpacing: 10,
               ),
               itemBuilder: (context, index) {
-                Card(
+                return Card(
                   child: Column(
                     children: [
                       Expanded(
                         child: Image.asset(
-                          "assets/images/poli.jpg",
+                          "assets/images/range.jpg",
                           fit: BoxFit.cover,
                         ),
                       ),
